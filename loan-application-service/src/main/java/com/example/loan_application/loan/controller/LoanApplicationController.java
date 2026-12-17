@@ -4,18 +4,16 @@ import com.example.loan_application.loan.dto.LoanApplicationRequestDto;
 import com.example.loan_application.loan.dto.LoanApplicationResponseDto;
 import com.example.loan_application.loan.service.LoanApplicationService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/loans")
+@RequiredArgsConstructor
 public class LoanApplicationController {
 
     private final LoanApplicationService loanApplicationService;
-
-    public LoanApplicationController(LoanApplicationService loanApplicationService) {
-        this.loanApplicationService = loanApplicationService;
-    }
 
     @PostMapping
     public ResponseEntity<LoanApplicationResponseDto> applyForLoan(

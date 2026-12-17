@@ -6,25 +6,18 @@ import com.example.loan_application.loan.dto.LoanApplicationResponseDto;
 import com.example.loan_application.loan.dto.UserResponseDto;
 import com.example.loan_application.loan.entity.LoanApplication;
 import com.example.loan_application.loan.repository.LoanApplicationRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class LoanApplicationService {
 
     private final LoanApplicationRepository loanApplicationRepository;
     private final LoanApprovalService loanApprovalService;
     private final UserClient userClient;
-
-    public LoanApplicationService(
-            LoanApplicationRepository loanApplicationRepository,
-            LoanApprovalService loanApprovalService,
-            UserClient userClient) {
-        this.loanApplicationRepository = loanApplicationRepository;
-        this.loanApprovalService = loanApprovalService;
-        this.userClient = userClient;
-    }
 
     public Optional<LoanApplicationResponseDto> applyForLoan(LoanApplicationRequestDto request) {
         Optional<UserResponseDto> userOpt = userClient.getUserById(request.userId());

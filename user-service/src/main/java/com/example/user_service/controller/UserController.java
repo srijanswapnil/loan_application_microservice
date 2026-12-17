@@ -3,18 +3,16 @@ import com.example.user_service.dto.UserRequestDto;
 import com.example.user_service.dto.UserResponseDto;
 import com.example.user_service.service.UserService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 
 @RestController
 @RequestMapping("/user")
+@RequiredArgsConstructor
 public class UserController {
-    private UserService userService;
-
-    UserController(UserService userService){
-        this.userService=userService;
-    }
+    private final UserService userService;
 
     @PostMapping
     public ResponseEntity<UserResponseDto> createUser(@Valid @RequestBody UserRequestDto userRequest) {

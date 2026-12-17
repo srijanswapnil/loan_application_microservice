@@ -1,6 +1,7 @@
 package com.example.loan_application.loan.client;
 
 import com.example.loan_application.loan.dto.UserResponseDto;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpClientErrorException;
@@ -11,13 +12,10 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.Optional;
 
 @Component
+@RequiredArgsConstructor
 public class UserClient {
 
     private final RestClient userRestClient;
-
-    public UserClient(RestClient userRestClient) {
-        this.userRestClient = userRestClient;
-    }
 
     public Optional<UserResponseDto> getUserById(Long userId) {
         try {

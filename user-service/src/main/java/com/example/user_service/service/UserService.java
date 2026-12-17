@@ -4,18 +4,14 @@ import com.example.user_service.dto.UserRequestDto;
 import com.example.user_service.dto.UserResponseDto;
 import com.example.user_service.entity.User;
 import com.example.user_service.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class UserService {
 
     private final UserRepository userRepository;
-
-    UserService(UserRepository userRepository){
-
-        this.userRepository=userRepository;
-
-    }
 
 
     public UserResponseDto createUser(UserRequestDto request) {
